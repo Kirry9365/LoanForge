@@ -1,0 +1,53 @@
+﻿# Day 1
+
+## Learned
+
+- Created ASP.NET Core Web API
+- Understood project creation options
+- Understood HTTPS
+- Understood OpenAPI
+- Solved Swagger launch issue by changing launchBrowser and launchUrl
+
+## Problems Faced
+
+- Swagger wasn't opening.
+- Root cause:
+  launchBrowser was false.
+
+## Takeaway
+
+Don't assume the framework is broken.
+Debug one layer at a time.
+
+##var builder = WebApplication.CreateBuilder(args);
+it creates a WebApplicationBuilder instance, which is used to configure and build the web application. and intialise the host, dependency injection container, logging, 
+environment settings and prepares application before it builts and run.
+
+## builder.Services
+created by the WebApplicationBuilder instance, it provides access to the IServiceCollection, which is used to register services and configure dependency injection for the application.
+
+##builder.Services.AddControllers();
+created by the WebApplicationBuilder instance, it adds the necessary services for controllers to the dependency injection container. 
+This allows the application to handle HTTP requests and responses using controller classes.
+Important:
+It doesn't create controllers, it just adds the necessary services for controllers to the dependency injection container.
+
+##builder.Services.AddOpenApi();
+AddOpenApi is OpenAPI is an industry-standard specification that describes REST APIs. It defines endpoints, request/response models, parameters, authentication, and metadata in a machine-readable format. 
+Tools like Swagger UI use this specification to generate interactive API documentation.
+
+##builder.Services.AddEndpointsApiExplorer();
+this creates an instance of the IApiDescriptionGroupCollectionProvider service, which is used to discover and describe the API endpoints in the application.
+
+##builder.Services.AddSwaggerGen();
+this is used to generate Swagger documentation for the API. It creates an instance of the ISwaggerProvider service, 
+which is responsible for generating the Swagger JSON document that describes the API endpoints, request/response models, and other metadata.
+
+in above 3 lines of code, with any one line still presents, the swagger UI will be available at /swagger endpoint. If all 3 lines are removed, the swagger UI will not be available.
+
+##var app = builder.Build();
+this builds the WebApplication instance, which represents the configured web application. It finalizes the configuration and prepares the application to handle incoming HTTP requests.
+builder is of type WebApplicationBuilder, which is used to configure and build the web application. It provides access to the application's services, configuration, and other settings.
+app is of type WebApplication, which represents the configured web application. It provides methods to configure middleware, routing, and other aspects of the application's request processing pipeline.
+
+

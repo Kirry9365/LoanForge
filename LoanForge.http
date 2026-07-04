@@ -1,0 +1,6 @@
+@LoanForge_HostAddress = http://localhost:5190
+
+GET {{LoanForge_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
