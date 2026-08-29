@@ -1,8 +1,22 @@
+using LoanForge.Data;
+using Microsoft.EntityFrameworkCore;
+using LoanForge.Repositories;
+using LoanForge.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddScoped<ILoanService, LoanService>();
+builder.Services.AddScoped<ILoanRepository, LoanRepository>();
+
+builder.Services.AddDbContext<LoanDbContext>(options =>
+{
+    options.UseSqlServer(
+        builder.Configuration.GetConnectionString("LoanForgeDb"));
+});
+
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
